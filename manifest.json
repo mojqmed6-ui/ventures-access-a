@@ -1,0 +1,29 @@
+{
+  "name": "Ventures 1 (Access A) — Hamza Alsharafy",
+  "short_name": "Ventures 1",
+  "description": "Interactive English app for Ventures 1 (Access A) by Hamza Alsharafy — audio pronunciation, mic practice, flashcards & quizzes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#b91c1c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

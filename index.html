@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ventures 1 (Access A) — Hamza Alsharafy</title>
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-en: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-ar: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    }
+    body {
+      font-family: var(--font-en);
+      background-color: #f6f8fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      text-align: right;
+    }
+    .ar-inline {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .ltr {
+      direction: ltr;
+      text-align: left;
+    }
+    .speak-btn, .mic-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .speak-btn:hover, .mic-btn:hover {
+      transform: scale(1.05);
+    }
+    .speak-btn:active, .mic-btn:active {
+      transform: scale(0.95);
+    }
+    .speak-btn.speaking {
+      background-color: #b91c1c !important;
+      color: #ffffff !important;
+      border-color: #b91c1c !important;
+      animation: pulseSpeak 1s infinite;
+    }
+    .mic-btn.recording {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+      animation: pulseRec 0.9s infinite;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(185, 28, 28, 0); }
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+    .card-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Flashcard flip */
+    .fc-wrap { perspective: 1000px; }
+    .fc-inner {
+      transition: transform 0.45s cubic-bezier(.4,.2,.2,1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .fc-back { transform: rotateY(180deg); }
+    /* Dark Mode Theme */
+    body.dark {
+      background-color: #0b1220;
+      color: #f1f5f9;
+    }
+    body.dark header,
+    body.dark footer {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-color: #1e293b;
+    }
+    body.dark .bg-white {
+      background-color: #111c32 !important;
+      color: #f1f5f9;
+    }
+    body.dark .bg-slate-50 {
+      background-color: #182540 !important;
+      color: #e2e8f0;
+    }
+    body.dark .bg-slate-100 {
+      background-color: #1e2f4f !important;
+      color: #e2e8f0;
+    }
+    body.dark .border-slate-200,
+    body.dark .border-slate-100,
+    body.dark .border-slate-300 {
+      border-color: #263656 !important;
+    }
+    body.dark .text-slate-900,
+    body.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    body.dark .text-slate-700,
+    body.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    body.dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    body.dark select,
+    body.dark input[type="range"] {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    body.dark .bg-amber-50,
+    body.dark .bg-amber-50\/60,
+    body.dark .bg-amber-50\/70 {
+      background-color: rgba(120, 53, 15, 0.25) !important;
+      border-color: rgba(217, 119, 6, 0.35) !important;
+      color: #fef3c7 !important;
+    }
+    body.dark .bg-red-50 {
+      background-color: rgba(153, 27, 27, 0.24) !important;
+      border-color: rgba(220, 38, 38, 0.35) !important;
+      color: #fecaca !important;
+    }
+    body.dark .bg-blue-50,
+    body.dark .bg-blue-50\/70 {
+      background-color: rgba(30, 58, 138, 0.28) !important;
+      border-color: rgba(59, 130, 246, 0.35) !important;
+      color: #dbeafe !important;
+    }
+    body.dark .bg-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.28) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+      color: #d1fae5 !important;
+    }
+    /* Solid header clearance on mobile */
+    html { scroll-padding-top: 84px; }
+    main { padding-top: 1.5rem !important; }
+    header { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 6px 18px -12px rgba(15, 23, 42, 0.14); }
+    .tab-fade {
+      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, black 90%, transparent 100%);
+      padding-right: 1.25rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <button id="homeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-red-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-red-800 transition-colors">
+          V1
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
+            Ventures 1
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-100">Access A</span>
+          </div>
+          <div class="text-[11px] text-slate-500 ar">إعداد: حمزة الشرفي</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Global Stop Audio button (shown while speaking) -->
+        <button id="stopAudioBtn" type="button" title="Stop audio" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold hover:bg-red-800 transition-colors">
+          <span>■</span>
+          <span class="hidden sm:inline">Stop</span>
+        </button>
+
+        <!-- Speed toggle -->
+        <button id="speedToggleBtn" type="button" title="Pronunciation speed" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+          <svg class="w-3.5 h-3.5 text-red-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+          <span id="speedLabel">Normal</span>
+        </button>
+
+        <!-- Dark Mode toggle -->
+        <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <!-- Audio & Settings button -->
+        <button id="openAudioSettingsBtn" type="button" title="Audio & Voice Settings" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Audio</span>
+        </button>
+
+        <!-- Overall progress badge -->
+        <div id="headerProgress" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-semibold text-slate-700" id="headerProgressText">0 / 4</span>
+          <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Reset button -->
+        <button id="openResetBtn" type="button" title="Reset progress" class="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-red-700 hover:border-red-200 hover:bg-red-50 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appRoot" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div><strong>Ventures 1 (Access A)</strong> · Prepared by <strong>Hamza Alsharafy</strong> (حمزة الشرفي)</div>
+      <div class="ar">يمكن إضافة الوحدات التالية (Unit 3+) لاحقاً في نفس التطبيق</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2 max-w-[92vw]">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Audio & Voice Settings Modal -->
+  <div id="audioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Audio & Voice Settings</h3>
+          <p class="text-xs text-slate-500 ar">إعدادات الصوت والنطق والميكروفون</p>
+        </div>
+        <button id="closeAudioModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Voice selector -->
+        <div>
+          <label for="voiceSelect" class="block text-xs font-bold text-slate-700 mb-1">English Voice · صوت القارئ</label>
+          <select id="voiceSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:border-red-500">
+            <option value="">Default English Voice</option>
+          </select>
+        </div>
+
+        <!-- Speed slider -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+            <label for="speedSlider">Speech Speed · سرعة النطق</label>
+            <span id="speedValueLabel" class="text-red-700">0.92x</span>
+          </div>
+          <input id="speedSlider" type="range" min="0.5" max="1.25" step="0.05" value="0.92" class="w-full accent-red-700" />
+          <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+            <span>Slow (0.5x)</span>
+            <span>Normal (0.9x)</span>
+            <span>Fast (1.25x)</span>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800">Sound Effects (Chimes)</div>
+              <div class="text-[11px] text-slate-500 ar">مؤثرات صوتية للإجابات الصحيحة والخاطئة</div>
+            </div>
+            <input id="sfxToggle" type="checkbox" class="w-4 h-4 accent-red-700" />
+          </label>
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800">Auto-play Quiz Audio</div>
+              <div class="text-[11px] text-slate-500 ar">تشغيل صوت السؤال تلقائياً في الاختبارات</div>
+            </div>
+            <input id="autoPlayToggle" type="checkbox" class="w-4 h-4 accent-red-700" />
+          </label>
+        </div>
+
+        <!-- Test audio button -->
+        <div class="pt-2 flex flex-wrap gap-2">
+          <button id="testAudioBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-red-700 text-white text-sm font-semibold hover:bg-red-800 transition-colors">
+            🔊 Test Voice · تجربة الصوت
+          </button>
+          <button id="testChimeBtn" type="button" class="py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-sm font-semibold hover:bg-emerald-100 transition-colors">
+            ♪ Chime
+          </button>
+        </div>
+
+        <!-- Capability Status -->
+        <div id="audioStatusBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
+
+        <!-- Backup Progress -->
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-xs font-bold text-slate-700 mb-2">Backup Progress · نسخ احتياطي للتقدم</div>
+          <div class="flex gap-2">
+            <button id="exportProgressBtn" type="button" class="flex-1 py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">Export JSON</button>
+            <label class="flex-1 py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 text-center cursor-pointer">
+              Import JSON
+              <input id="importProgressInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-red-50 text-red-700 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Reset Progress?</h3>
+          <p class="text-xs text-slate-500 ar">إعادة ضبط التقدم والدرجات</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 mb-2">This will clear all completed lessons, flashcards, and quiz scores saved in this browser.</p>
+      <p class="text-sm text-slate-500 ar mb-5">سيؤدي هذا إلى مسح جميع الدروس المكتملة والبطاقات ودرجات الاختبارات المحفوظة.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">Cancel / إلغاء</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-red-700 hover:bg-red-800 transition-colors">Reset / مسح</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE & STATE
+    // =========================================================================
+    const STORAGE_KEY = 'ventures_access_a_v1_state';
+
+    const DEFAULT_STATE = {
+      completedLessons: {},
+      quizScores: {},       // { unitId: { best, last, total, correct, attempts } }
+      listeningScores: {},  // { unitId: { best, last, total, correct } }
+      knownCards: {},       // { "unitId:cardIdx": true }
+      speechRate: 0.92,
+      voiceURI: '',
+      sfxEnabled: true,
+      autoPlayQuiz: false,
+      darkMode: false,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          completedLessons: p.completedLessons || {},
+          quizScores: p.quizScores || {},
+          listeningScores: p.listeningScores || {},
+          knownCards: p.knownCards || {},
+          speechRate: typeof p.speechRate === 'number' ? p.speechRate : 0.92,
+          voiceURI: typeof p.voiceURI === 'string' ? p.voiceURI : '',
+          sfxEnabled: typeof p.sfxEnabled === 'boolean' ? p.sfxEnabled : true,
+          autoPlayQuiz: typeof p.autoPlayQuiz === 'boolean' ? p.autoPlayQuiz : false,
+          darkMode: typeof p.darkMode === 'boolean' ? p.darkMode : false,
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    let state = loadState();
+    let currentView = 'home';
+    let activeUnitId = null;
+    let activeTabId = null;
+    let quizSession = null;
+    let listenSession = null;
+    let fcState = { unitId: null, index: 0, flipped: false };
+    let speakPracticeResult = {}; // { key: { transcript, score, status } }
+
+    // =========================================================================
+    // WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0, 0.13);
+      playTone(659.25, 0.14, 'triangle', 0.08, 0.13);
+      playTone(783.99, 0.22, 'triangle', 0.16, 0.14);
+    }
+
+    function sfxWrong() {
+      playTone(260, 0.15, 'sawtooth', 0, 0.08);
+      playTone(210, 0.22, 'sawtooth', 0.12, 0.08);
+    }
+
+    function sfxFanfare() {
+      playTone(523.25, 0.14, 'triangle', 0, 0.14);
+      playTone(659.25, 0.14, 'triangle', 0.1, 0.14);
+      playTone(783.99, 0.14, 'triangle', 0.2, 0.14);
+      playTone(1046.5, 0.38, 'triangle', 0.3, 0.16);
+    }
+
+    function sfxClick() {
+      playTone(620, 0.05, 'sine', 0, 0.05);
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS & VOICE RECOGNITION
+    // =========================================================================
+    let activeSpeakBtn = null;
+    let activeRecognition = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2800);
+    }
+
+    function getEnglishVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      try {
+        return window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function stopAllSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking');
+        activeSpeakBtn = null;
+      }
+      const stopBtn = document.getElementById('stopAudioBtn');
+      if (stopBtn) {
+        stopBtn.classList.add('hidden');
+        stopBtn.classList.remove('inline-flex');
+      }
+    }
+
+    function speakText(text, btn) {
+      getAudioCtx();
+      if (!('speechSynthesis' in window)) {
+        sfxClick();
+        showToast('Audio TTS unavailable here — open this HTML file in Chrome/Safari for full voice.');
+        return;
+      }
+      try {
+        stopAllSpeech();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate || 0.92;
+        const voices = getEnglishVoices();
+        let chosen = voices.find(v => v.voiceURI === state.voiceURI)
+          || voices.find(v => v.lang === 'en-US')
+          || voices[0];
+        if (chosen) utter.voice = chosen;
+
+        const stopBtn = document.getElementById('stopAudioBtn');
+        if (stopBtn) { stopBtn.classList.remove('hidden'); stopBtn.classList.add('inline-flex'); }
+        if (btn) {
+          activeSpeakBtn = btn;
+          btn.classList.add('speaking');
+        }
+        utter.onend = () => stopAllSpeech();
+        utter.onerror = () => stopAllSpeech();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        sfxClick();
+        showToast('Could not play audio on this device.');
+      }
+    }
+
+    function hasSpeechRecognition() {
+      return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    }
+
+    function normalizePhrase(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function wordMatchScore(target, spoken) {
+      const tWords = normalizePhrase(target).split(' ').filter(Boolean);
+      const sWords = normalizePhrase(spoken).split(' ').filter(Boolean);
+      if (!tWords.length) return 0;
+      let matches = 0;
+      tWords.forEach(w => { if (sWords.includes(w)) matches++; });
+      return Math.round((matches / tWords.length) * 100);
+    }
+
+    function startMicPractice(targetText, key, btn) {
+      getAudioCtx();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Mic practice works in Chrome/Edge/Safari when opened directly.');
+        return;
+      }
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (e) {}
+        activeRecognition = null;
+      }
+      stopAllSpeech();
+      try {
+        const rec = new SR();
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        activeRecognition = rec;
+        if (btn) btn.classList.add('recording');
+        showToast('Listening... speak now · تحدّث الآن');
+
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const score = wordMatchScore(targetText, transcript);
+          speakPracticeResult[key] = {
+            transcript,
+            score,
+            status: score >= 75 ? 'good' : 'retry',
+          };
+          if (score >= 75) sfxCorrect();
+          else sfxWrong();
+          render();
+        };
+        rec.onerror = (event) => {
+          showToast(event.error === 'not-allowed' ? 'Microphone access blocked. Allow mic in browser settings.' : 'Could not hear clearly. Try again.');
+          if (btn) btn.classList.remove('recording');
+        };
+        rec.onend = () => {
+          if (btn) btn.classList.remove('recording');
+          activeRecognition = null;
+        };
+        rec.start();
+      } catch (e) {
+        if (btn) btn.classList.remove('recording');
+        showToast('Microphone unavailable in this preview.');
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function speakerIcon(size = 'w-4 h-4') {
+      return `<svg class="${size}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14"/></svg>`;
+    }
+
+    function micIcon(size = 'w-3.5 h-3.5') {
+      return `<svg class="${size}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>`;
+    }
+
+    function speakBtnHtml(text, label = '', extraClass = '') {
+      return `<button type="button" data-speak="${escapeAttr(text)}" class="speak-btn inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg border border-red-100 bg-red-50 text-red-700 hover:bg-red-100 text-xs font-semibold shrink-0 ${extraClass}" aria-label="Listen to ${escapeAttr(text)}">${speakerIcon('w-3.5 h-3.5')}${label ? `<span>${label}</span>` : ''}</button>`;
+    }
+
+    function micPracticeCardHtml(text, ar, key) {
+      const res = speakPracticeResult[key];
+      return `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="ltr">
+              <div class="font-bold text-slate-900 text-sm">${text}</div>
+              <div class="ar text-[11px] text-slate-500">${ar}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${speakBtnHtml(text, '')}
+              <button type="button" data-mic-target="${escapeAttr(text)}" data-mic-key="${escapeAttr(key)}" class="mic-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold" title="Speak this phrase">
+                ${micIcon('w-3.5 h-3.5')}
+                <span>Say it</span>
+              </button>
+            </div>
+          </div>
+          ${res ? `
+            <div class="text-xs px-2.5 py-1.5 rounded-lg flex items-center justify-between ${res.status === 'good' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+              <span class="ltr">You said: "<strong>${escapeAttr(res.transcript)}</strong>"</span>
+              <span class="font-bold">${res.score}% ${res.status === 'good' ? '✓' : '↻'}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // COURSE DATA (Grounded strictly in Ventures 1 Access A pages 2–30)
+    // =========================================================================
+    const UNITS = [
+      {
+        id: 'welcome',
+        badge: 'WELCOME',
+        title: 'Welcome Unit',
+        titleAr: 'الوحدة التمهيدية: أهلاً بك',
+        pages: 'Pages 2–5',
+        color: 'red',
+        summary: 'Alphabet, numbers 0–20, days of the week, months, and basic introductions.',
+        summaryAr: 'الحروف الأبجدية، الأرقام 0–20، أيام الأسبوع، الأشهر، والتعارف.',
+        lessons: [
+          { id: 'alphabet', label: 'Alphabet', labelAr: 'الحروف' },
+          { id: 'numbers', label: 'Numbers 0–20', labelAr: 'الأرقام' },
+          { id: 'days_months', label: 'Days & Months', labelAr: 'الأيام والأشهر' },
+          { id: 'flashcards', label: 'Flashcards', labelAr: 'بطاقات', isSpecial: 'flashcards' },
+          { id: 'listening', label: 'Listening & Mic', labelAr: 'استماع وتحدث', isSpecial: 'listening' },
+          { id: 'quiz', label: 'Unit Quiz', labelAr: 'اختبار الوحدة', isQuiz: true },
+        ],
+        flashcards: [
+          { en: 'What\'s your name?', ar: 'ما اسمك؟', hint: 'Introduction' },
+          { en: 'How do you spell that?', ar: 'كيف تتهجى ذلك؟', hint: 'Spelling' },
+          { en: 'eleven', ar: 'أحد عشر (11)', hint: 'Number' },
+          { en: 'twelve', ar: 'اثنا عشر (12)', hint: 'Number' },
+          { en: 'fifteen', ar: 'خمسة عشر (15)', hint: 'Number' },
+          { en: 'twenty', ar: 'عشرون (20)', hint: 'Number' },
+          { en: 'Wednesday', ar: 'الأربعاء (Wed.)', hint: 'Day' },
+          { en: 'Thursday', ar: 'الخميس (Thurs.)', hint: 'Day' },
+          { en: 'February', ar: 'فبراير (شهر 2)', hint: 'Month' },
+          { en: 'August', ar: 'أغسطس (شهر 8)', hint: 'Month' },
+        ],
+        listening: [
+          { speak: 'sixteen', options: ['6', '16', '15', '17'], answer: 1, expAr: 'sixteen = 16' },
+          { speak: 'Wednesday', options: ['Tuesday', 'Thursday', 'Wednesday', 'Saturday'], answer: 2, expAr: 'Wednesday = الأربعاء' },
+          { speak: 'August', options: ['April', 'July', 'October', 'August'], answer: 3, expAr: 'August = أغسطس (الشهر 8)' },
+          { speak: 'twelve', options: ['11', '12', '20', '13'], answer: 1, expAr: 'twelve = 12' },
+          { speak: 'How do you spell that?', options: ['What month is your birthday?', 'How do you spell that?', 'Where are you from?', 'Good morning.'], answer: 1, expAr: 'السؤال عن طريقة تهجئة الكلمة.' },
+        ],
+        speakPhrases: [
+          { en: 'What is your name?', ar: 'ما اسمك؟' },
+          { en: 'How do you spell that?', ar: 'كيف تتهجى ذلك؟' },
+          { en: 'What month is your birthday?', ar: 'في أي شهر عيد ميلادك؟' },
+        ],
+        quiz: [
+          { q: 'Which greeting asks for the spelling of a name?', qAr: 'أي سؤال نستخدمه لطلب تهجئة الاسم؟', options: ['What month is your birthday?', 'How do you spell that?', 'Where are you from?', 'What is your phone number?'], answer: 1, expAr: 'نستخدم "How do you spell that?" لطلب تهجئة الاسم حرفاً بحرف.', speak: 'How do you spell that?' },
+          { q: 'How do you write the number 12 in words?', qAr: 'كيف يُكتب الرقم 12 بالكلمات؟', options: ['twenty', 'eleven', 'twelve', 'thirteen'], answer: 2, expAr: 'الرقم 12 يُكتب twelve.', speak: 'twelve' },
+          { q: 'Choose the correct number for "fifteen":', qAr: 'اختر الرقم الصحيح لكلمة "fifteen":', options: ['5', '14', '15', '16'], answer: 2, expAr: 'fifteen تعني 15.', speak: 'fifteen' },
+          { q: 'What is the spelling of 9?', qAr: 'كيف تُتهجى كلمة الرقم 9؟', options: ['n-i-n-e', 'e-i-g-h-t', 't-e-n', 's-e-v-e-n'], answer: 0, expAr: 'الرقم 9 يُكتب nine (n-i-n-e).', speak: 'nine' },
+          { q: 'What is the full spelling of "Wed."?', qAr: 'ما الكلمة الكاملة للاختصار "Wed."؟', options: ['Thursday', 'Tuesday', 'Sunday', 'Wednesday'], answer: 3, expAr: 'Wed. هو اختصار الأربعاء Wednesday.', speak: 'Wednesday' },
+          { q: 'Which day comes right after Friday?', qAr: 'ما اليوم الذي يأتي بعد الجمعة مباشرة؟', options: ['Thursday', 'Saturday', 'Sunday', 'Monday'], answer: 1, expAr: 'السبت Saturday يأتي بعد الجمعة Friday.', speak: 'Saturday' },
+          { q: 'What is the 8th month of the year?', qAr: 'ما الشهر الثامن في السنة؟', options: ['July', 'August', 'September', 'October'], answer: 1, expAr: 'الشهر الثامن هو أغسطس August.', speak: 'August' },
+          { q: 'Which abbreviation stands for Thursday?', qAr: 'أي اختصار يدل على الخميس؟', options: ['Tues.', 'Thurs.', 'Sun.', 'Fri.'], answer: 1, expAr: 'Thurs. هو اختصار الخميس Thursday.', speak: 'Thursday' },
+          { q: 'Which month is month number 2?', qAr: 'أي شهر هو رقم 2؟', options: ['January', 'February', 'March', 'April'], answer: 1, expAr: 'الشهر الثاني هو فبراير February.', speak: 'February' },
+          { q: 'Which classmate name is spelled H-E-L-E-N-A?', qAr: 'أي اسم يُتهجى H-E-L-E-N-A؟', options: ['Helena', 'Eduardo', 'Kankou', 'Ryoko'], answer: 0, expAr: 'الحروف H-E-L-E-N-A تُكوّن اسم Helena.', speak: 'Helena' }
+        ]
+      },
+      {
+        id: 'unit1',
+        badge: 'UNIT 1',
+        title: 'Personal Information',
+        titleAr: 'الوحدة الأولى: المعلومات الشخصية',
+        pages: 'Pages 6–17',
+        color: 'blue',
+        summary: 'Names, phone numbers, possessive adjectives, subject pronouns, verb "be", ID cards & forms.',
+        summaryAr: 'الأسماء، أرقام الهاتف، صفات الملكية، ضمائر الفاعل، فعل الكينونة، بطاقة الطالب والاستمارات.',
+        lessons: [
+          { id: 'vocab', label: 'A. Listening & Info', labelAr: 'المفردات والهاتف' },
+          { id: 'possessive', label: 'B. Possessive', labelAr: 'صفات الملكية' },
+          { id: 'be_verb', label: 'C. Pronouns & be', labelAr: 'الضمائر وفعل be' },
+          { id: 'reading_id', label: 'D. Reading & ID', labelAr: 'القراءة والبطاقة' },
+          { id: 'writing_forms', label: 'E–F. Writing & Forms', labelAr: 'الكتابة والاستمارة' },
+          { id: 'flashcards', label: 'Flashcards', labelAr: 'بطاقات', isSpecial: 'flashcards' },
+          { id: 'listening', label: 'Listening & Mic', labelAr: 'استماع وتحدث', isSpecial: 'listening' },
+          { id: 'quiz', label: 'Unit 1 Quiz', labelAr: 'اختبار الوحدة 1', isQuiz: true },
+        ],
+        flashcards: [
+          { en: 'first name', ar: 'الاسم الأول', hint: 'e.g. Svetlana' },
+          { en: 'last name', ar: 'الاسم الأخير / اللقب', hint: 'e.g. Kulik' },
+          { en: 'area code', ar: 'رمز المنطقة', hint: 'e.g. 707' },
+          { en: 'zip code', ar: 'الرمز البريدي', hint: 'e.g. 94558' },
+          { en: 'middle initial', ar: 'الحرف الأول من الاسم الأوسط', hint: 'e.g. A.' },
+          { en: 'apartment number', ar: 'رقم الشقة', hint: 'e.g. Apt. 3B' },
+          { en: 'signature', ar: 'التوقيع', hint: 'Sign your name' },
+          { en: 'country of origin', ar: 'البلد الأم', hint: 'Home country' },
+          { en: 'Mrs.', ar: 'السيدة (متزوجة)', hint: 'Title' },
+          { en: 'Nice to meet you.', ar: 'سُعدت بلقائك.', hint: 'Greeting' },
+        ],
+        listening: [
+          { speak: 'five five five, two oh one six', options: ['555-2061', '555-2016', '555-2106', '555-0216'], answer: 1, expAr: 'two oh one six = 2016.' },
+          { speak: 'Her first name is Svetlana.', options: ['His first name is Steve.', 'Her first name is Svetlana.', 'Their names are Ted and Rob.', 'My name is Anna.'], answer: 1, expAr: 'سمعت صفة الملكية Her واسم Svetlana.' },
+          { speak: 'She is from Russia.', options: ['She is from Brazil.', 'He is from Russia.', 'She is from Russia.', 'They are from Somalia.'], answer: 2, expAr: 'Russia = روسيا.' },
+          { speak: 'ten forty-one Main Street', options: ['1014 Main Street', '1041 Main Street', '1410 Main Street', '410 Main Street'], answer: 1, expAr: 'ten forty-one = 1041.' },
+          { speak: 'area code', options: ['zip code', 'area code', 'last name', 'signature'], answer: 1, expAr: 'area code = رمز المنطقة.' },
+        ],
+        speakPhrases: [
+          { en: 'Where are you from?', ar: 'من أين أنت؟' },
+          { en: 'My first name is Svetlana.', ar: 'اسمي الأول سفيتلانا.' },
+          { en: 'Nice to meet you, too.', ar: 'وأنا سعيد بلقائك أيضاً.' },
+        ],
+        quiz: [
+          { q: 'When saying a telephone number like 555-2016, how do you say "0"?', qAr: 'عند قراءة رقم الهاتف 555-2016، كيف ننطق الصفر "0"؟', options: ['zero only', 'oh', 'ten', 'one'], answer: 1, expAr: 'في أرقام الهاتف الإنجليزية ننطق الصفر عادةً "oh".', speak: 'five five five, two oh one six' },
+          { q: "A: What's ___ first name?  B: ___ first name is Alfred.", qAr: 'اختر صفة الملكية للمذكر (Alfred):', options: ['her / Her', 'their / Their', 'his / His', 'your / My'], answer: 2, expAr: 'Alfred مذكر، لذلك نستخدم his.', speak: 'What is his first name? His first name is Alfred.' },
+          { q: "A: What's ___ last name?  B: ___ last name is Jones. (a family)", qAr: 'اختر صفة الملكية للعائلة (الجمع):', options: ['his / His', 'her / Her', 'their / Their', 'my / Your'], answer: 2, expAr: 'للجمع نستخدم their.', speak: 'What is their last name? Their last name is Jones.' },
+          { q: 'A: ___ she from Russia?  B: Yes, ___.', qAr: 'أكمل السؤال والإجابة مع she:', options: ['Are / she are', 'Is / she is', 'Am / I am', "Is / she isn't"], answer: 1, expAr: 'مع she نستخدم Is في السؤال و Yes, she is في الإجابة.', speak: 'Is she from Russia? Yes, she is.' },
+          { q: 'A: Are they from Brazil?  B: No, ___.', qAr: 'اختر الإجابة المنفية مع they:', options: ["he isn't", "I'm not", "they aren't", "she isn't"], answer: 2, expAr: "نفي they are هو they aren't.", speak: "Are they from Brazil? No, they aren't." },
+          { q: 'How do you read the 4-digit address "1041 Main Street"?', qAr: 'كيف يُقرأ العنوان "1041"؟', options: ['one thousand forty-one', 'ten forty-one', 'one zero four one', 'forty-one ten'], answer: 1, expAr: 'نقرأه رقمين رقمين: ten forty-one.', speak: 'ten forty-one Main Street' },
+          { q: 'In "A New Student", where is Svetlana Kulik from?', qAr: 'من أين سفيتلانا؟', options: ['Colombia', 'Canada', 'Russia', 'Mexico'], answer: 2, expAr: 'She is from Russia.', speak: 'She is from Russia.' },
+          { q: "On Svetlana's registration form, what is \"707\"?", qAr: 'ماذا يمثّل الرقم "707"؟', options: ['zip code', 'area code', 'apartment number', 'street number'], answer: 1, expAr: '(707) هو area code.', speak: 'Her area code is seven oh seven.' },
+          { q: 'Which title is used for a married woman?', qAr: 'أي لقب يُستخدم للمرأة المتزوجة؟', options: ['Mr.', 'Mrs.', 'Miss', 'Dr.'], answer: 1, expAr: 'Mrs. للمرأة المتزوجة.', speak: 'Use Mrs. for a married woman.' },
+          { q: 'What does "country of origin" mean on a registration form?', qAr: 'ماذا تعني "country of origin"؟', options: ['your city', 'your state', 'your home country', 'your street'], answer: 2, expAr: 'country of origin = بلدك الأم.', speak: 'country of origin means your home country.' },
+          { q: 'Which sentence uses capital letters correctly?', qAr: 'أي جملة تستخدم الأحرف الكبيرة صح؟', options: ['pedro is from colombia.', 'Pedro is from colombia.', 'Pedro is from Colombia.', 'pedro is from Colombia.'], answer: 2, expAr: 'نبدأ الجمل وأسماء الأشخاص والدول بحرف كبير.', speak: 'Pedro is from Colombia.' },
+          { q: 'Possessive adjective or subject pronoun? "___ name is Amira. ___ from Iraq."', qAr: 'اختر صفة الملكية ثم ضمير الفاعل:', options: ['She / Her', "Her / She's", "His / He's", "Their / They're"], answer: 1, expAr: "قبل الاسم نضع Her، وقبل الفعل She's.", speak: 'Her name is Amira. She is from Iraq.' }
+        ]
+      },
+      {
+        id: 'unit2',
+        badge: 'UNIT 2',
+        title: 'At School',
+        titleAr: 'الوحدة الثانية: في المدرسة',
+        pages: 'Pages 18–29',
+        color: 'emerald',
+        summary: 'Classroom objects, prepositions (in, on, under), singular/plural nouns, inventory lists, this/that/these/those.',
+        summaryAr: 'أدوات الصف، حروف الجر (in, on, under)، المفرد والجمع، قائمة الجرد، وأسماء الإشارة.',
+        lessons: [
+          { id: 'vocab', label: 'A. Classroom Objects', labelAr: 'أدوات الصف' },
+          { id: 'prepositions', label: 'B. in, on, under', labelAr: 'حروف الجر' },
+          { id: 'singular_plural', label: 'C. Singular & Plural', labelAr: 'المفرد والجمع' },
+          { id: 'reading_dict', label: 'D. Reading & Dict', labelAr: 'القراءة والقاموس' },
+          { id: 'inventory_demo', label: 'E–F. Inventory & this', labelAr: 'الجرد والإشارة' },
+          { id: 'flashcards', label: 'Flashcards', labelAr: 'بطاقات', isSpecial: 'flashcards' },
+          { id: 'listening', label: 'Listening & Mic', labelAr: 'استماع وتحدث', isSpecial: 'listening' },
+          { id: 'quiz', label: 'Unit 2 Quiz', labelAr: 'اختبار الوحدة 2', isQuiz: true },
+        ],
+        flashcards: [
+          { en: 'in the drawer', ar: 'في / داخل الدرج', hint: 'Preposition: in' },
+          { en: 'on the desk', ar: 'على المكتب', hint: 'Preposition: on' },
+          { en: 'under the table', ar: 'تحت الطاولة', hint: 'Preposition: under' },
+          { en: 'Excuse me.', ar: 'عفواً / لو سمحت.', hint: 'Useful language' },
+          { en: 'hole puncher', ar: 'ثقّابة ورق', hint: 'Classroom object' },
+          { en: 'bulletin board', ar: 'لوحة إعلانات', hint: 'Classroom object' },
+          { en: 'whiteboard', ar: 'سبورة بيضاء', hint: 'Classroom object' },
+          { en: 'paper clips', ar: 'مشابك ورق', hint: 'Classroom object' },
+          { en: 'scissors', ar: 'مقص', hint: 'Classroom object' },
+          { en: 'globe', ar: 'كرة أرضية', hint: 'Classroom object' },
+        ],
+        listening: [
+          { speak: 'It is in the drawer.', options: ['on the desk', 'in the drawer', 'under the table', 'on the wall'], answer: 1, expAr: 'in the drawer = داخل الدرج.' },
+          { speak: 'Where are the notebooks?', options: ['Where is the notebook?', 'Where are the notebooks?', 'Are the books on the desk?', 'Where is the map?'], answer: 1, expAr: 'notebooks جمع لذلك سمعنا are.' },
+          { speak: 'scissors', options: ['marker', 'globe', 'scissors', 'stapler'], answer: 2, expAr: 'scissors = مقص.' },
+          { speak: 'The map is on the wall.', options: ['under the wall', 'in the wall', 'on the wall', 'in the box'], answer: 2, expAr: 'on the wall = على الجدار.' },
+          { speak: 'Those are books.', options: ['This is a book.', 'That is a book.', 'These are books.', 'Those are books.'], answer: 3, expAr: 'Those للجمع البعيد.' },
+        ],
+        speakPhrases: [
+          { en: 'Excuse me. Where is the calculator?', ar: 'عفواً، أين الآلة الحاسبة؟' },
+          { en: 'It is in the cabinet.', ar: 'هي داخل الخزانة.' },
+          { en: 'Where are the pencils?', ar: 'أين أقلام الرصاص؟' },
+        ],
+        quiz: [
+          { q: "Which expression do you use to politely get someone's attention?", qAr: 'ما العبارة المستخدمة للفت انتباه شخص بأدب؟', options: ["You're welcome.", 'Excuse me.', "No, it isn't.", 'Where are they?'], answer: 1, expAr: 'نقول "Excuse me." للفت الانتباه بأدب.', speak: 'Excuse me. Where is the calculator?' },
+          { q: "Where's the dictionary? It's ___ the table. (below)", qAr: 'القاموس أسفل الطاولة:', options: ['in', 'on', 'under', 'at'], answer: 2, expAr: 'under تعني تحت.', speak: 'It is under the table.' },
+          { q: "Where's the map? It's ___ the wall.", qAr: 'الخريطة على الجدار:', options: ['in', 'on', 'under', 'near'], answer: 1, expAr: 'مع الجدار والسطح نستخدم on.', speak: 'The map is on the wall.' },
+          { q: "Where's the eraser? It's ___ the drawer. (inside)", qAr: 'الممحاة داخل الدرج:', options: ['in', 'on', 'under', 'to'], answer: 0, expAr: 'in تعني داخل.', speak: 'It is in the drawer.' },
+          { q: 'Choose the correct verb: "Where ___ the notebooks?"', qAr: 'اختر الفعل للجمع:', options: ['is', 'are', 'am', 'be'], answer: 1, expAr: 'notebooks جمع ← are.', speak: 'Where are the notebooks?' },
+          { q: 'Choose the correct verb: "Where ___ the laptop computer?"', qAr: 'اختر الفعل للمفرد:', options: ['is', 'are', 'am', 'they'], answer: 0, expAr: 'laptop computer مفرد ← is.', speak: 'Where is the laptop computer?' },
+          { q: 'A: Are the rulers on the table?  B: No, ___.', qAr: 'الإجابة المنفية للجمع:', options: ["it isn't", "they aren't", 'they are', 'it is'], answer: 1, expAr: "No, they aren't.", speak: "No, they aren't." },
+          { q: 'In "Attention, new students!", where are the calculators?', qAr: 'أين الآلات الحاسبة (ص 24)؟', options: ['on the desk', 'in the bookcase', 'in a box under the table', 'in the basket'], answer: 2, expAr: 'في صندوق تحت الطاولة.', speak: 'The calculators are in a box under the table.' },
+          { q: 'Look at the Classroom Inventory List (p. 28). How many pencils are on the table?', qAr: 'كم عدد أقلام الرصاص؟', options: ['5', '15', '20', '25'], answer: 2, expAr: 'pencils = 20.', speak: 'There are twenty pencils on the table.' },
+          { q: 'What is another word for "item"?', qAr: 'مرادف كلمة "item":', options: ['thing', 'number', 'location', 'person'], answer: 0, expAr: 'item = thing (شيء / غرض).', speak: 'item means thing.' },
+          { q: 'Use ___ for ONE thing that is FAR AWAY from you.', qAr: 'اسم الإشارة للمفرد البعيد:', options: ['this', 'that', 'these', 'those'], answer: 1, expAr: 'that للمفرد البعيد.', speak: 'That is a book.' },
+          { q: 'Use ___ for MORE THAN ONE thing that is NEAR you.', qAr: 'اسم الإشارة للجمع القريب:', options: ['this', 'that', 'these', 'those'], answer: 2, expAr: 'these للجمع القريب.', speak: 'These are books.' }
+        ]
+      },
+      {
+        id: 'review12',
+        badge: 'REVIEW',
+        title: 'Review: Units 1 & 2',
+        titleAr: 'مراجعة الوحدتين 1 و 2',
+        pages: 'Page 30',
+        color: 'amber',
+        summary: "Layla Azari's story, mixed grammar practice, and unscrambling questions.",
+        summaryAr: 'قصة ليلى، مراجعة شاملة للقواعد، وترتيب الكلمات لتكوين أسئلة.',
+        lessons: [
+          { id: 'layla_story', label: 'A New Student', labelAr: 'قصة ليلى' },
+          { id: 'unscramble', label: 'Unscramble', labelAr: 'ترتيب الأسئلة' },
+          { id: 'listening', label: 'Listening & Mic', labelAr: 'استماع وتحدث', isSpecial: 'listening' },
+          { id: 'quiz', label: 'Review Quiz', labelAr: 'اختبار المراجعة', isQuiz: true },
+        ],
+        flashcards: [],
+        listening: [
+          { speak: 'Layla is from Iran.', options: ['Layla is from Iraq.', 'Layla is from Iran.', 'Layla is from Russia.', 'Layla is from Brazil.'], answer: 1, expAr: 'Iran = إيران.' },
+          { speak: 'Where is Layla from?', options: ['What is her last name?', 'Where is Layla from?', 'Is she a good student?', 'What is in her bag?'], answer: 1, expAr: 'Where is Layla from?' },
+          { speak: 'A dictionary is in her bag.', options: ['A book is on her desk.', 'A dictionary is in her bag.', 'The pencils are in her bag.', 'The markers are in the drawer.'], answer: 1, expAr: 'dictionary = قاموس.' },
+        ],
+        speakPhrases: [
+          { en: 'Layla is a new student.', ar: 'ليلى طالبة جديدة.' },
+          { en: 'Her last name is Azari.', ar: 'اسمها الأخير أذري.' },
+          { en: 'What is in her bag?', ar: 'ماذا يوجد في حقيبتها؟' },
+        ],
+        quiz: [
+          { q: 'Layla ___ a new student.', qAr: 'اختر الفعل الصحيح:', options: ['is', 'are', 'am', 'be'], answer: 0, expAr: 'Layla مفرد ← is.', speak: 'Layla is a new student.' },
+          { q: '___ last name is Azari.', qAr: 'صفة الملكية لليلى:', options: ['My', 'His', 'Her', 'Their'], answer: 2, expAr: 'Her للمؤنث.', speak: 'Her last name is Azari.' },
+          { q: 'Her pencils and a notebook ___ on her desk.', qAr: 'الفاعل جمع:', options: ['is', 'are', "isn't", 'am'], answer: 1, expAr: 'الجمع ← are.', speak: 'Her pencils and a notebook are on her desk.' },
+          { q: 'A dictionary is ___ her bag.', qAr: 'داخل الحقيبة:', options: ['in', 'at', 'under', 'from'], answer: 0, expAr: 'in = داخل.', speak: 'A dictionary is in her bag.' },
+          { q: 'Her classmates ___ in the classroom now.', qAr: 'زملاؤها (جمع) ليسوا في الصف:', options: ["isn't", "aren't", 'am not', 'is'], answer: 1, expAr: "الجمع المنفي aren't.", speak: "Her classmates aren't in the classroom now." },
+          { q: 'Unscramble: from / Where / Layla / is / ?', qAr: 'الترتيب الصحيح:', options: ['Where Layla is from?', 'Where is Layla from?', 'Is where from Layla?', 'From where is Layla?'], answer: 1, expAr: 'Where is Layla from?', speak: 'Where is Layla from?' },
+          { q: "Unscramble: her / What's / name / last / ?", qAr: 'الترتيب الصحيح:', options: ["What's name her last?", "Her last name what's?", "What's her last name?", "Last name her what's?"], answer: 2, expAr: "What's her last name?", speak: 'What is her last name?' },
+          { q: 'Unscramble: good / she / a / student / Is / ?', qAr: 'الترتيب الصحيح:', options: ['She is a good student?', 'Is she a good student?', 'Good student is she a?', 'Is a good student she?'], answer: 1, expAr: 'Is she a good student?', speak: 'Is she a good student?' },
+          { q: 'Unscramble: in / bag / What / is / her / ?', qAr: 'الترتيب الصحيح:', options: ['What is in her bag?', 'In her bag is what?', 'What her bag is in?', 'Is what in her bag?'], answer: 0, expAr: 'What is in her bag?', speak: 'What is in her bag?' },
+          { q: 'Where is Layla from? (from the story)', qAr: 'من أين ليلى؟', options: ['Russia', 'Iraq', 'Iran', 'Brazil'], answer: 2, expAr: 'She is from Iran.', speak: 'She is from Iran.' }
+        ]
+      }
+    ];
+
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const NUMBERS_0_20 = [
+      [0,'zero'],[1,'one'],[2,'two'],[3,'three'],[4,'four'],[5,'five'],[6,'six'],
+      [7,'seven'],[8,'eight'],[9,'nine'],[10,'ten'],[11,'eleven'],[12,'twelve'],
+      [13,'thirteen'],[14,'fourteen'],[15,'fifteen'],[16,'sixteen'],[17,'seventeen'],
+      [18,'eighteen'],[19,'nineteen'],[20,'twenty']
+    ];
+    const DAYS = [
+      ['Sun.','Sunday','الأحد'],['Mon.','Monday','الإثنين'],['Tues.','Tuesday','الثلاثاء'],
+      ['Wed.','Wednesday','الأربعاء'],['Thurs.','Thursday','الخميس'],['Fri.','Friday','الجمعة'],['Sat.','Saturday','السبت'],
+    ];
+    const MONTHS = [
+      [1,'January','يناير'],[2,'February','فبراير'],[3,'March','مارس'],[4,'April','أبريل'],
+      [5,'May','مايو'],[6,'June','يونيو'],[7,'July','يوليو'],[8,'August','أغسطس'],
+      [9,'September','سبتمبر'],[10,'October','أكتوبر'],[11,'November','نوفمبر'],[12,'December','ديسمبر']
+    ];
+    const U1_VOCAB = [
+      ['first name','الاسم الأول','Svetlana'],['last name','الاسم الأخير / اللقب','Kulik'],
+      ['city','المدينة','Napa'],['state','الولاية','California (NY)'],
+      ['zip code','الرمز البريدي','94558'],['area code','رمز المنطقة','707'],
+      ['telephone number','رقم الهاتف','555-9073'],['address','العنوان','1041 Main Street'],
+    ];
+    const U1_ID_DICT = [
+      [1,'title','اللقب (Mr., Ms., Mrs., Miss)','Mr.'],[2,'address','العنوان الكامل','263 Midlane Street, Apt. 3B'],
+      [3,'city','المدينة','New York'],[4,'state','الولاية','NY'],[5,'signature','التوقيع','Rafael A. Gomez'],
+      [6,'zip code','الرمز البريدي','10012'],[7,'apartment number','رقم الشقة','Apt. 3B'],
+      [8,'street','الشارع','Midlane Street'],[9,'middle initial','الحرف الأول من الاسم الأوسط','A.'],
+    ];
+    const U2_VOCAB_A = [
+      ['a book','كتاب','📘'],['a desk','مكتب','🪑'],['a map','خريطة','🗺️'],['a pencil','قلم رصاص','✏️'],
+      ['a clock','ساعة','🕐'],['an eraser','ممحاة','🧽'],['a pen','قلم حبر','🖊️'],['a table','طاولة','🛋️'],
+      ['a notebook','دفتر','📓'],['rulers','مساطر','📏'],['a calculator','آلة حاسبة','🧮'],['a stapler','دباسة','📎'],
+    ];
+    const U2_DICT = [
+      [1,'hole puncher','ثقّابة ورق'],[2,'notepads','دفاتر ملاحظات صغيرة'],[3,'bulletin board','لوحة إعلانات'],
+      [4,'whiteboard','سبورة بيضاء'],[5,'index cards','بطاقات فهرسة'],[6,'scissors','مقص'],
+      [7,'paper clips','مشابك ورق'],[8,'marker','قلم تخطيط (ماركر)'],[9,'globe','كرة أرضية'],
+    ];
+    const U2_INVENTORY = [
+      ['calculators',15,'in the drawer','في الدرج'],['laptops',1,'on the desk','على المكتب'],
+      ['books',15,'under the table','تحت الطاولة'],['erasers',20,'in the box','في الصندوق'],
+      ['pencils',20,'on the table','على الطاولة'],['pens',20,'on the table','على الطاولة'],
+      ['notebooks',25,'under the table','تحت الطاولة'],
+    ];
+
+    // =========================================================================
+    // PROGRESS HELPERS
+    // =========================================================================
+    function isLessonDone(unitId, lessonId) {
+      return !!state.completedLessons[`${unitId}:${lessonId}`];
+    }
+
+    function toggleLessonDone(unitId, lessonId) {
+      const k = `${unitId}:${lessonId}`;
+      state.completedLessons[k] = !state.completedLessons[k];
+      saveState();
+      if (state.completedLessons[k]) sfxCorrect(); else sfxClick();
+      render();
+      showToast(state.completedLessons[k] ? 'Lesson marked complete ✓' : 'Marked as incomplete');
+    }
+
+    function getUnitProgress(unit) {
+      const core = unit.lessons.filter(l => !l.isQuiz && !l.isSpecial);
+      const doneCount = core.filter(l => isLessonDone(unit.id, l.id)).length;
+      const q = state.quizScores[unit.id];
+      const quizPassed = q && q.best >= 70;
+      const totalSteps = core.length + 1;
+      const completedSteps = doneCount + (quizPassed ? 1 : 0);
+      return {
+        doneCount,
+        totalLessons: core.length,
+        quiz: q || null,
+        listen: state.listeningScores[unit.id] || null,
+        quizPassed,
+        percent: Math.round((completedSteps / totalSteps) * 100),
+      };
+    }
+
+    function updateHeaderProgress() {
+      const passedUnits = UNITS.filter(u => getUnitProgress(u).quizPassed).length;
+      const pct = Math.round((passedUnits / UNITS.length) * 100);
+      const txt = document.getElementById('headerProgressText');
+      const bar = document.getElementById('headerProgressBar');
+      if (txt) txt.textContent = `${passedUnits} / ${UNITS.length} passed`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      const speedLabel = document.getElementById('speedLabel');
+      if (speedLabel) speedLabel.textContent = state.speechRate < 0.8 ? 'Slow' : (state.speechRate > 1.05 ? 'Fast' : 'Normal');
+    }
+
+    function unitTheme(color) {
+      const map = {
+        red: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-200', badge: 'bg-red-700 text-white', bar: 'bg-red-600' },
+        blue: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', badge: 'bg-blue-700 text-white', bar: 'bg-blue-600' },
+        emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', badge: 'bg-emerald-700 text-white', bar: 'bg-emerald-600' },
+        amber: { bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', badge: 'bg-amber-600 text-white', bar: 'bg-amber-500' },
+      };
+      return map[color] || map.red;
+    }
+
+    // =========================================================================
+    // AUDIO SETTINGS MODAL
+    // =========================================================================
+    function populateVoiceOptions() {
+      const sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+      const voices = getEnglishVoices();
+      const current = state.voiceURI || '';
+      sel.innerHTML = `<option value="">Default English Voice (تلقائي)</option>` +
+        voices.map(v => `<option value="${escapeAttr(v.voiceURI)}" ${v.voiceURI === current ? 'selected' : ''}>${v.name} (${v.lang})</option>`).join('');
+
+      const status = document.getElementById('audioStatusBox');
+      if (status) {
+        const ttsOk = 'speechSynthesis' in window;
+        const micOk = hasSpeechRecognition();
+        const webAudioOk = !!(window.AudioContext || window.webkitAudioContext);
+        status.innerHTML = `
+          <div class="flex items-center justify-between"><span>Voice Pronunciation (TTS):</span><strong class="${ttsOk ? 'text-emerald-700' : 'text-amber-700'}">${ttsOk ? `Ready (${voices.length} EN voices)` : 'Limited'}</strong></div>
+          <div class="flex items-center justify-between"><span>Microphone Speaking Practice:</span><strong class="${micOk ? 'text-emerald-700' : 'text-amber-700'}">${micOk ? 'Supported ✓' : 'Use Chrome/Safari'}</strong></div>
+          <div class="flex items-center justify-between"><span>Sound Effects (Web Audio):</span><strong class="${webAudioOk ? 'text-emerald-700' : 'text-amber-700'}">${webAudioOk ? 'Ready ✓' : 'Unavailable'}</strong></div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // LESSON RENDERERS
+    // =========================================================================
+    function lessonCompleteFooter(unitId, lessonId) {
+      const done = isLessonDone(unitId, lessonId);
+      const unit = UNITS.find(u => u.id === unitId);
+      const idx = unit.lessons.findIndex(l => l.id === lessonId);
+      const next = unit.lessons[idx + 1];
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-toggle-done="${unitId}:${lessonId}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${done ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+            <span>${done ? '✓' : '○'}</span>
+            <span>${done ? 'Completed' : 'Mark Lesson Done'}</span>
+            <span class="ar-inline text-xs opacity-75">(${done ? 'مكتمل' : 'تحديد كمكتمل'})</span>
+          </button>
+          ${next ? `
+            <button type="button" data-nav-tab="${next.id}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-700 text-white hover:bg-red-800 transition-colors">
+              <span>Next: ${next.label}</span><span>→</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderWelcomeAlphabet() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">1. Meet Your Classmates & The Alphabet</h2>
+                <p class="text-sm text-slate-600 ar">اضغط على أي حرف لسماع نطقه باللغة الإنجليزية</p>
+              </div>
+              ${speakBtnHtml(ALPHABET.join(', '), 'Hear A–Z')}
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2.5 ltr">
+              ${ALPHABET.map(ch => `
+                <button type="button" data-speak="${ch}" class="speak-btn flex flex-col items-center justify-center py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 hover:border-red-200 hover:text-red-700 transition-colors">
+                  <span class="text-lg font-extrabold">${ch}${ch.toLowerCase()}</span>
+                  <span class="text-[10px] text-slate-400 mt-0.5">Tap to hear</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-slate-900 mb-1">Key Dialogue · محادثة التعارف</h3>
+              <div class="space-y-2.5 ltr text-sm mt-3">
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50"><span><strong>A:</strong> What's your name?</span>${speakBtnHtml("What's your name?")}</div>
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-50/70"><span><strong>B:</strong> Helena.</span>${speakBtnHtml("Helena")}</div>
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50"><span><strong>A:</strong> How do you spell that?</span>${speakBtnHtml("How do you spell that?")}</div>
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-50/70"><span><strong>B:</strong> H-E-L-E-N-A.</span>${speakBtnHtml("H. E. L. E. N. A.")}</div>
+              </div>
+            </div>
+            <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200">
+              <h3 class="font-bold text-amber-900 mb-1">Classmates in the Book</h3>
+              <p class="text-xs text-amber-800/80 ar mb-3">أسماء الطلاب في صفحة 2 و 3</p>
+              <div class="flex flex-wrap gap-2 ltr">
+                ${['Ivan', 'Eduardo', 'Paolo', 'Ryoko', 'Kankou', 'Pierre', 'Tariq', 'Helena'].map(name => `
+                  <button type="button" data-speak="${name}" class="speak-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-sm font-semibold text-slate-800 hover:bg-amber-100">
+                    ${speakerIcon('w-3.5 h-3.5 text-amber-700')}<span>${name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          ${lessonCompleteFooter('welcome', 'alphabet')}
+        </div>
+      `;
+    }
+
+    function renderWelcomeNumbers() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">2. Numbers (0–20)</h2>
+                <p class="text-sm text-slate-600 ar">الأرقام من 0 إلى 20 — اضغط على أي رقم لسماع النطق</p>
+              </div>
+              ${speakBtnHtml(NUMBERS_0_20.map(n => n[1]).join(', '), 'Hear 0–20')}
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5 ltr">
+              ${NUMBERS_0_20.map(([num, word]) => `
+                <button type="button" data-speak="${word}" class="speak-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 hover:border-red-200 transition-colors">
+                  <span class="text-2xl font-extrabold text-red-700">${num}</span>
+                  <span class="text-xs font-semibold text-slate-700 mt-1">${word}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-1">Quick Practice: Spell a Number</h3>
+            <div class="grid sm:grid-cols-2 gap-3 ltr mt-3">
+              ${[[1,'one'],[4,'four'],[7,'seven'],[9,'nine'],[10,'ten'],[15,'fifteen']].map(([num, ans]) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center text-sm">${num}</span>
+                    <span class="text-sm text-slate-600">→</span>
+                    <select data-check-answer="${ans}" class="inline-check rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium focus:outline-none focus:border-red-500">
+                      <option value="">Choose...</option><option value="one">one</option><option value="four">four</option><option value="seven">seven</option><option value="nine">nine</option><option value="ten">ten</option><option value="fifteen">fifteen</option>
+                    </select>
+                  </div>
+                  <span class="check-feedback text-xs font-bold"></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('welcome', 'numbers')}
+        </div>
+      `;
+    }
+
+    function renderWelcomeDaysMonths() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div><h2 class="text-lg font-bold text-slate-900">3. Days of the Week</h2><p class="text-sm text-slate-600 ar">أيام الأسبوع واختصاراتها</p></div>
+              ${speakBtnHtml(DAYS.map(d => d[1]).join(', '), 'Hear All Days')}
+            </div>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              ${DAYS.map(([abbr, full, ar]) => `
+                <button type="button" data-speak="${full}" class="speak-btn flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 hover:border-red-200 text-left">
+                  <div class="ltr"><div class="font-bold text-slate-900 text-sm">${full}</div><div class="text-xs text-slate-500">Abbr: ${abbr}</div></div>
+                  <div class="ar text-xs font-semibold text-red-700">${ar}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div><h2 class="text-lg font-bold text-slate-900">4. Months of the Year</h2><p class="text-sm text-slate-600 ar">أشهر السنة بالترتيب</p></div>
+              ${speakBtnHtml(MONTHS.map(m => m[1]).join(', '), 'Hear All Months')}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+              ${MONTHS.map(([num, en, ar]) => `
+                <button type="button" data-speak="${en}" class="speak-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-left">
+                  <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0">${num}</span>
+                  <div class="min-w-0"><div class="font-bold text-slate-900 text-sm ltr truncate">${en}</div><div class="text-[11px] text-slate-500 ar">${ar}</div></div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('welcome', 'days_months')}
+        </div>
+      `;
+    }
+
+    function renderUnit1Vocab() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson A: Personal Information Vocabulary</h2>
+            <p class="text-sm text-slate-600 ar mb-4">المفردات الأساسية للتسجيل والمعلومات الشخصية (صفحة 6–7)</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${U1_VOCAB.map(([en, ar, ex]) => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="ltr"><div class="font-bold text-slate-900 text-sm">${en}</div><div class="text-xs text-slate-500 mt-0.5">Example: <span class="font-medium text-slate-700">${ex}</span></div></div>
+                  <div class="flex items-center gap-2 shrink-0"><span class="ar text-xs font-semibold text-blue-700">${ar}</span>${speakBtnHtml(en)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-amber-900">Saying Telephone Numbers · نطق أرقام الهاتف</h3>
+              <p class="text-sm text-amber-900/80 ltr mt-1">Stop at each number. Say <strong>oh</strong> for zero.</p>
+              <div class="mt-3 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-sm font-mono font-bold text-slate-900 ltr">555-2016 → five - five - five - two - oh - one - six</div>
+            </div>
+            ${speakBtnHtml("five, five, five, two, oh, one, six", 'Listen')}
+          </div>
+          ${lessonCompleteFooter('unit1', 'vocab')}
+        </div>
+      `;
+    }
+
+    function renderUnit1Possessive() {
+      const rows = [
+        ["What's your name?", 'My name is Svetlana.', 'your → my'],
+        ["What's his name?", 'His name is Steve.', 'his (للمذكر)'],
+        ["What's her name?", 'Her name is Mary.', 'her (للمؤنث)'],
+        ['What are their names?', 'Their names are Ted and Rob.', 'their (للجمع)'],
+      ];
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson B: Possessive Adjectives (my, your, his, her, their)</h2>
+            <p class="text-sm text-slate-600 ar mb-4">صفات الملكية تأتي قبل الاسم لتوضيح صاحبه.</p>
+            <div class="space-y-2.5">
+              ${rows.map(([q, a, ar]) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="ltr text-sm"><div><span class="text-red-700 font-bold">Q:</span> ${q}</div><div><span class="text-blue-700 font-bold">A:</span> ${a}</div></div>
+                  <div class="flex items-center gap-2"><span class="ar text-xs font-semibold px-2 py-1 rounded bg-white border border-slate-200">${ar}</span>${speakBtnHtml(`${q} ${a}`)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-2">Practice: Complete with his, her, or their</h3>
+            <div class="grid sm:grid-cols-2 gap-2.5 ltr text-sm">
+              ${[['1. Alfred (man):','his','___ first name is Alfred.'],['2. Sue (woman):','her','___ first name is Sue.'],['3. Tom (boy):','his','___ first name is Tom.'],['4. Jones family:','their','___ last name is Jones.']].map(([label, ans, sent]) => `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-semibold text-slate-500">${label}</div>
+                    <div class="flex items-center gap-1.5 mt-0.5"><select data-check-answer="${ans}" class="inline-check rounded border border-slate-300 bg-white px-2 py-1 text-xs font-bold"><option value="">...</option><option value="his">His</option><option value="her">Her</option><option value="their">Their</option></select><span>${sent.replace('___ ','')}</span></div>
+                  </div>
+                  <span class="check-feedback text-xs font-bold"></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit1', 'possessive')}
+        </div>
+      `;
+    }
+
+    function renderUnit1BeVerb() {
+      const beRows = [
+        ['Are you from Canada?', 'Yes, I am.', "No, I'm not. I'm from the United States."],
+        ['Is he from Canada?', 'Yes, he is.', "No, he isn't. He's from the United States."],
+        ['Is she from Canada?', 'Yes, she is.', "No, she isn't. She's from the United States."],
+        ['Are they from Canada?', 'Yes, they are.', "No, they aren't. They're from the United States."],
+      ];
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson C: Subject Pronouns & Simple Present of <em>be</em></h2>
+            <p class="text-sm text-slate-600 ar mb-4">ضمائر الفاعل (<span class="ltr font-semibold">I, you, he, she, they</span>) مع (<span class="ltr font-semibold">am, is, are</span>).</p>
+            <div class="overflow-x-auto ltr">
+              <table class="w-full text-sm border-collapse min-w-[520px]">
+                <thead><tr class="bg-slate-100 text-slate-700"><th class="p-3 text-left rounded-tl-xl">Question</th><th class="p-3 text-left">Yes Answer</th><th class="p-3 text-left">No Answer</th><th class="p-3 text-center rounded-tr-xl">Hear</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${beRows.map(([q, y, n]) => `<tr><td class="p-3 font-semibold">${q}</td><td class="p-3 text-emerald-700 font-medium">${y}</td><td class="p-3 text-red-700">${n}</td><td class="p-3 text-center">${speakBtnHtml(`${q} ${y}`)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-2">Countries (pp. 10–11)</h3>
+            <div class="flex flex-wrap gap-2 ltr">
+              ${['Canada','the United States','Somalia','Russia','Mexico','China','Brazil','Ecuador','South Korea','Japan','India','Colombia'].map(c => `
+                <button type="button" data-speak="${c}" class="speak-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold hover:bg-blue-50">${speakerIcon('w-3.5 h-3.5 text-blue-700')} ${c}</button>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit1', 'be_verb')}
+        </div>
+      `;
+    }
+
+    function renderUnit1ReadingID() {
+      const readingText = "Svetlana Kulik is a new student. She is from Russia. Now she lives in Napa, California. Her address is 1041 Main Street. Her zip code is 94558. Her area code is 707. Her telephone number is 555-9073.";
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div><h2 class="text-lg font-bold text-slate-900">Lesson D Reading: A New Student</h2><p class="text-xs text-slate-500 ar">استمع للنص واقرأه (صفحة 12)</p></div>
+              ${speakBtnHtml(readingText, 'Read Aloud')}
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 text-slate-800 leading-relaxed ltr text-sm sm:text-base">${readingText}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Picture Dictionary: Student ID (p. 13)</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              ${U1_ID_DICT.map(([num, en, ar, ex]) => `
+                <button type="button" data-speak="${en}" class="speak-btn flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-blue-50 text-left">
+                  <div class="ltr"><div class="text-xs font-bold text-slate-900">${num}. ${en}</div><div class="text-[11px] text-slate-500 mt-0.5">${ex}</div><div class="ar text-[11px] font-semibold text-blue-700 mt-1">${ar}</div></div>
+                  ${speakerIcon('w-3.5 h-3.5 text-red-700 shrink-0 mt-0.5')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit1', 'reading_id')}
+        </div>
+      `;
+    }
+
+    function renderUnit1WritingForms() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson E: Capital Letters · الأحرف الكبيرة (pp. 14–15)</h2>
+            <p class="text-sm text-slate-600 ar mb-3">نبدأ الجمل وأسماء الأشخاص والشوارع والمدن والولايات والدول بحرف كبير.</p>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 ltr text-sm leading-relaxed">
+              <strong class="text-red-700">P</strong>edro is a new student. He is single. He is from <strong class="text-red-700">C</strong>olombia. His last name is <strong class="text-red-700">R</strong>amirez. His address is 285 <strong class="text-red-700">P</strong>acheco <strong class="text-red-700">S</strong>treet, <strong class="text-red-700">H</strong>ouston, <strong class="text-red-700">T</strong>exas. His zip code is 77057.
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-2">Lesson F: Possessive Adjectives vs. Subject Pronouns (p. 17)</h3>
+            <div class="overflow-x-auto ltr">
+              <table class="w-full text-sm border-collapse min-w-[440px]">
+                <thead><tr class="bg-slate-100 text-slate-700"><th class="p-2.5 text-left rounded-tl-xl">Possessive (+ noun)</th><th class="p-2.5 text-left rounded-tr-xl">Subject Pronoun (+ verb)</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-2.5"><strong>My</strong> name is Isabel.</td><td class="p-2.5"><strong>I'm</strong> from Guatemala.</td></tr>
+                  <tr><td class="p-2.5"><strong>Your</strong> name is Leo.</td><td class="p-2.5"><strong>You're</strong> from Peru.</td></tr>
+                  <tr><td class="p-2.5"><strong>His</strong> name is Dusit.</td><td class="p-2.5"><strong>He's</strong> from Thailand.</td></tr>
+                  <tr><td class="p-2.5"><strong>Her</strong> name is Amira.</td><td class="p-2.5"><strong>She's</strong> from Iraq.</td></tr>
+                  <tr><td class="p-2.5"><strong>Their</strong> last name is Kim.</td><td class="p-2.5"><strong>They're</strong> from South Korea.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit1', 'writing_forms')}
+        </div>
+      `;
+    }
+
+    function renderUnit2Vocab() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson A: Classroom Objects (pp. 18–19)</h2>
+            <p class="text-sm text-slate-600 ar mb-4">أدوات الصف الدراسي — اضغط على أي بطاقة لسماع النطق</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              ${U2_VOCAB_A.map(([en, ar, icon]) => `
+                <button type="button" data-speak="${en}" class="speak-btn flex flex-col items-center justify-center gap-1 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200">
+                  <span class="text-3xl">${icon}</span><span class="font-bold text-slate-900 text-sm ltr mt-1">${en}</span><span class="ar text-xs font-semibold text-emerald-700">${ar}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit2', 'vocab')}
+        </div>
+      `;
+    }
+
+    function renderUnit2Prepositions() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson B: Prepositions — <em>in, on, under</em> (pp. 20–21)</h2>
+            <div class="grid sm:grid-cols-3 gap-4 ltr mt-3">
+              <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center"><div class="text-2xl font-extrabold text-blue-800">in</div><div class="ar text-sm font-bold text-blue-900 my-1">في / داخل</div><div class="text-xs mb-3">The pen is <strong>in</strong> the drawer.</div>${speakBtnHtml('The pen is in the drawer.', 'Listen')}</div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><div class="text-2xl font-extrabold text-emerald-800">on</div><div class="ar text-sm font-bold text-emerald-900 my-1">على / فوق</div><div class="text-xs mb-3">The pencil is <strong>on</strong> the book.</div>${speakBtnHtml('The pencil is on the book.', 'Listen')}</div>
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center"><div class="text-2xl font-extrabold text-amber-800">under</div><div class="ar text-sm font-bold text-amber-900 my-1">تحت / أسفل</div><div class="text-xs mb-3">The ruler is <strong>under</strong> the notebook.</div>${speakBtnHtml('The ruler is under the notebook.', 'Listen')}</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-2">Practice: Choose <em>in, on,</em> or <em>under</em></h3>
+            <div class="grid sm:grid-cols-2 gap-2.5 ltr text-sm">
+              ${[['1. The book is ___ the shelf.','on'],['2. The pencil sharpener is ___ the wall.','on'],['3. The dictionary is ___ the table (below).','under'],['4. The calendar is ___ the box.','in'],['5. The eraser is ___ the drawer.','in'],['6. The calculator is ___ the cabinet.','in']].map(([sent, ans]) => `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap"><span>${sent.split('___')[0]}</span><select data-check-answer="${ans}" class="inline-check rounded border border-slate-300 bg-white px-2 py-1 text-xs font-bold"><option value="">...</option><option value="in">in</option><option value="on">on</option><option value="under">under</option></select><span>${sent.split('___')[1]}</span></div>
+                  <span class="check-feedback text-xs font-bold"></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit2', 'prepositions')}
+        </div>
+      `;
+    }
+
+    function renderUnit2SingularPlural() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson C: Singular & Plural Nouns (pp. 22–23)</h2>
+            <div class="overflow-x-auto ltr mt-3">
+              <table class="w-full text-sm border-collapse min-w-[480px]">
+                <thead><tr class="bg-slate-100"><th class="p-3 text-left rounded-tl-xl">Type</th><th class="p-3 text-left">Question</th><th class="p-3 text-left">Answer</th><th class="p-3 text-center rounded-tr-xl">Hear</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-bold text-blue-700">Singular</td><td class="p-3">Is the pencil on the table?</td><td class="p-3">Yes, it is. / No, it isn't.</td><td class="p-3 text-center">${speakBtnHtml("Is the pencil on the table? Yes, it is. No, it isn't.")}</td></tr>
+                  <tr><td class="p-3 font-bold text-emerald-700">Plural</td><td class="p-3">Are the pencils on the table?</td><td class="p-3">Yes, they are. / No, they aren't.</td><td class="p-3 text-center">${speakBtnHtml("Are the pencils on the table? Yes, they are. No, they aren't.")}</td></tr>
+                  <tr><td class="p-3 font-bold text-blue-700">Where (Sing.)</td><td class="p-3">Where is the pencil?</td><td class="p-3">It's under the table.</td><td class="p-3 text-center">${speakBtnHtml("Where is the pencil? It's under the table.")}</td></tr>
+                  <tr><td class="p-3 font-bold text-emerald-700">Where (Pl.)</td><td class="p-3">Where are the pencils?</td><td class="p-3">They're under the table.</td><td class="p-3 text-center">${speakBtnHtml("Where are the pencils? They're under the table.")}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit2', 'singular_plural')}
+        </div>
+      `;
+    }
+
+    function renderUnit2ReadingDict() {
+      const items = [
+        'The laptop is on the small table.',
+        'The pencils are in the basket on the desk.',
+        'The erasers are in the basket.',
+        'The books are in the bookcase.',
+        'The calculators are in a box under the table.',
+        'The markers are in the desk drawer.'
+      ];
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div><h2 class="text-lg font-bold text-slate-900">Lesson D Reading: Attention, new students! (p. 24)</h2></div>
+              ${speakBtnHtml(items.join(' '), 'Read All')}
+            </div>
+            <ul class="space-y-2 ltr text-sm">${items.map(s => `<li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200"><span>• ${s}</span>${speakBtnHtml(s)}</li>`).join('')}</ul>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Picture Dictionary: Classroom Objects (p. 25)</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              ${U2_DICT.map(([num, en, ar]) => `
+                <button type="button" data-speak="${en}" class="speak-btn flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-emerald-50 text-left">
+                  <div class="ltr"><div class="font-bold text-slate-900 text-sm">${num}. ${en}</div><div class="ar text-[11px] font-semibold text-emerald-700 mt-0.5">${ar}</div></div>
+                  ${speakerIcon('w-3.5 h-3.5 text-red-700 shrink-0')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit2', 'reading_dict')}
+        </div>
+      `;
+    }
+
+    function renderUnit2InventoryDemo() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Lesson F: Classroom Inventory List (p. 28)</h2>
+            <div class="overflow-x-auto ltr">
+              <table class="w-full text-sm border-collapse min-w-[440px]">
+                <thead><tr class="bg-slate-800 text-white"><th class="p-3 text-left rounded-tl-xl">Item</th><th class="p-3 text-center">Number</th><th class="p-3 text-left">Location</th><th class="p-3 text-right rounded-tr-xl ar">المكان</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">${U2_INVENTORY.map(([item, num, loc, locAr]) => `<tr class="hover:bg-slate-50"><td class="p-3 font-bold">${item}</td><td class="p-3 text-center"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 font-bold">${num}</span></td><td class="p-3">${loc}</td><td class="p-3 text-right ar text-xs text-slate-500">${locAr}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Grammar Connections: <em>this / that / these / those</em> (p. 29)</h3>
+            <div class="grid sm:grid-cols-2 gap-3 ltr">
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm">
+                <div class="text-xs font-bold uppercase text-emerald-700">Near you · قريب</div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg"><span><strong>This</strong> is a book. (1)</span>${speakBtnHtml('This is a book.')}</div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg"><span><strong>These</strong> are books. (2+)</span>${speakBtnHtml('These are books.')}</div>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2 text-sm">
+                <div class="text-xs font-bold uppercase text-blue-700">Far from you · بعيد</div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg"><span><strong>That's</strong> a book. (1)</span>${speakBtnHtml('That is a book.')}</div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg"><span><strong>Those</strong> are books. (2+)</span>${speakBtnHtml('Those are books.')}</div>
+              </div>
+            </div>
+          </div>
+          ${lessonCompleteFooter('unit2', 'inventory_demo')}
+        </div>
+      `;
+    }
+
+    function renderReviewStory() {
+      const story = "Layla is a new student. Her last name is Azari. She is from Iran. She is a good student. Her pencils and a notebook are on her desk. A dictionary is in her bag. Her classmates aren't in the classroom now.";
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div><h2 class="text-lg font-bold text-slate-900">Review: A New Student (Layla Azari · p. 30)</h2><p class="text-xs text-slate-500 ar">اختر الكلمة الصحيحة لإكمال القصة</p></div>
+              ${speakBtnHtml(story, 'Hear Story')}
+            </div>
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/60 border border-amber-200 leading-loose ltr text-sm sm:text-base">
+              Layla <select data-check-answer="is" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="is">is</option><option value="are">are</option></select> a new student.
+              <select data-check-answer="Her" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="My">My</option><option value="Her">Her</option></select> last name is Azari. She
+              <select data-check-answer="is" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="is">is</option><option value="are">are</option></select> from Iran. She
+              <select data-check-answer="is" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="is">is</option><option value="are">are</option></select> a good student. Her pencils and a notebook
+              <select data-check-answer="are" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="is">is</option><option value="are">are</option></select> on her desk. A dictionary is
+              <select data-check-answer="in" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="in">in</option><option value="at">at</option></select> her bag. Her classmates
+              <select data-check-answer="aren't" class="inline-check mx-1 rounded border border-amber-300 bg-white px-2 py-0.5 text-sm font-bold"><option value="">...</option><option value="isn't">isn't</option><option value="aren't">aren't</option></select> in the classroom now.
+            </div>
+          </div>
+          ${lessonCompleteFooter('review12', 'layla_story')}
+        </div>
+      `;
+    }
+
+    function renderReviewUnscramble() {
+      const qs = [
+        ['from / Where / Layla / is / ?', 'Where is Layla from?'],
+        ["her / What's / name / last / ?", "What's her last name?"],
+        ['good / she / a / student / Is / ?', 'Is she a good student?'],
+        ['in / bag / What / is / her / ?', 'What is in her bag?'],
+      ];
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Unscramble the Words (p. 30)</h2>
+            <div class="space-y-3 ltr">
+              ${qs.map(([scrambled, ans], i) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-sm text-slate-600 font-mono mb-2">${i + 1}. ${scrambled}</div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-reveal="rev_${i}" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Show Answer · إظهار الحل</button>
+                    <div id="rev_${i}" class="hidden items-center gap-2 text-sm font-bold text-emerald-700"><span>${ans}</span>${speakBtnHtml(ans)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${lessonCompleteFooter('review12', 'unscramble')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // NEW: FLASHCARDS MODE (Interactive Flip + Audio + Known tracking)
+    // =========================================================================
+    function renderFlashcards(unit) {
+      const cards = unit.flashcards || [];
+      if (!cards.length) return '<div class="p-6 bg-white rounded-2xl">No flashcards for this unit.</div>';
+      if (fcState.unitId !== unit.id) fcState = { unitId: unit.id, index: 0, flipped: false };
+      const card = cards[fcState.index];
+      const knownKey = `${unit.id}:${fcState.index}`;
+      const isKnown = !!state.knownCards[knownKey];
+      const knownCount = cards.filter((_, i) => state.knownCards[`${unit.id}:${i}`]).length;
+
+      return `
+        <div class="max-w-lg mx-auto space-y-5 fade-in">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+            <span>Card ${fcState.index + 1} of ${cards.length}</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Known: ${knownCount}/${cards.length}</span>
+          </div>
+
+          <div class="fc-wrap">
+            <div id="flashcardFlip" class="fc-inner h-60 cursor-pointer ${fcState.flipped ? 'flipped' : ''}">
+              <!-- Front -->
+              <div class="fc-face absolute inset-0 rounded-2xl bg-white border-2 border-slate-200 shadow-sm p-6 flex flex-col items-center justify-center text-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">${card.hint}</span>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 ltr">${card.en}</div>
+                <div class="text-xs text-slate-400 mt-4">Tap card to flip · اضغط لقلب البطاقة</div>
+              </div>
+              <!-- Back -->
+              <div class="fc-face fc-back absolute inset-0 rounded-2xl bg-gradient-to-br from-red-700 to-red-800 text-white shadow-sm p-6 flex flex-col items-center justify-center text-center">
+                <span class="text-xs text-red-100 mb-2">Arabic Meaning</span>
+                <div class="text-2xl sm:text-3xl font-bold ar">${card.ar}</div>
+                <div class="text-sm text-red-100 mt-3 ltr">${card.en}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2.5">
+            <button type="button" id="fcPrevBtn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-50">← Prev</button>
+            ${speakBtnHtml(card.en, 'Hear', 'px-4 py-2.5 text-sm')}
+            <button type="button" id="fcKnownBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${isKnown ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">${isKnown ? '✓ Known' : 'Mark Known'}</button>
+            <button type="button" id="fcNextBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Next →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // NEW: LISTENING CHALLENGE + MIC SPEAKING PRACTICE
+    // =========================================================================
+    function ensureListenSession(unitId) {
+      if (!listenSession || listenSession.unitId !== unitId) {
+        listenSession = { unitId, index: 0, selected: null, answers: [], finished: false };
+      }
+    }
+
+    function renderListeningAndMic(unit) {
+      ensureListenSession(unit.id);
+      const list = unit.listening || [];
+      const savedL = state.listeningScores[unit.id];
+
+      let listenHtml = '';
+      if (listenSession.finished) {
+        const correct = listenSession.answers.filter((a, i) => a === list[i].answer).length;
+        const pct = Math.round((correct / list.length) * 100);
+        listenHtml = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center">
+            <div class="text-4xl mb-2">${pct >= 70 ? '🎧🏆' : '🎧💪'}</div>
+            <h3 class="text-xl font-extrabold text-slate-900">Listening Score: ${pct}%</h3>
+            <p class="text-sm text-slate-600 mt-1">${correct} / ${list.length} correct · Best: ${savedL ? savedL.best : pct}%</p>
+            <button type="button" id="retakeListenBtn" class="mt-4 px-5 py-2.5 rounded-xl bg-red-700 text-white text-sm font-semibold hover:bg-red-800">Try Listening Again</button>
+          </div>
+        `;
+      } else if (list.length) {
+        const item = list[listenSession.index];
+        const answered = listenSession.selected !== null;
+        const isCorrect = answered && listenSession.selected === item.answer;
+        listenHtml = `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">🎧 Listening Challenge · تحدي الاستماع</h2>
+                <p class="text-xs text-slate-500 ar">اضغط على زر الاستماع ثم اختر الإجابة الصحيحة</p>
+              </div>
+              <span class="text-xs font-bold text-slate-500">${listenSession.index + 1} / ${list.length}</span>
+            </div>
+
+            <div class="my-4 p-4 rounded-xl bg-red-50 border border-red-100 flex flex-wrap items-center justify-center gap-3">
+              <button type="button" data-speak="${escapeAttr(item.speak)}" class="speak-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-700 text-white text-sm font-bold hover:bg-red-800 shadow-sm">
+                ${speakerIcon('w-5 h-5')}
+                <span>Play Audio · تشغيل الصوت</span>
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 ltr">
+              ${item.options.map((opt, idx) => {
+                let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100';
+                if (answered) {
+                  if (idx === item.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500';
+                  else if (idx === listenSession.selected) cls = 'bg-red-50 border-red-500 text-red-900';
+                  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+                return `<button type="button" data-listen-opt="${idx}" ${answered ? 'disabled' : ''} class="px-4 py-3 rounded-xl border text-sm font-semibold text-left transition-all ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="mt-4 p-3 rounded-xl text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}">
+                <strong>${isCorrect ? '✓ Correct!' : '✗ Hear again:'}</strong> <span class="ltr font-semibold">"${item.speak}"</span> — <span class="ar-inline">${item.expAr}</span>
+              </div>
+              <div class="mt-3 flex justify-end">
+                <button type="button" id="nextListenBtn" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">
+                  ${listenSession.index + 1 < list.length ? 'Next Audio →' : 'Finish Listening →'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      const speakSection = (unit.speakPhrases || []).length ? `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="mb-3">
+            <h3 class="text-lg font-bold text-slate-900">🎤 Speaking Practice · تدريب النطق بالمايك</h3>
+            <p class="text-xs text-slate-500 ar">اضغط على "Say it" واقرأ الجملة بصوتك ليقيّم التطبيق نطقك (${hasSpeechRecognition() ? 'المايك مدعوم في متصفحك' : 'افتح الملف في Chrome/Safari لتفعيل المايك'}).</p>
+          </div>
+          <div class="space-y-2.5">
+            ${unit.speakPhrases.map((p, i) => micPracticeCardHtml(p.en, p.ar, `${unit.id}:p${i}`)).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      return `<div class="space-y-5 fade-in">${listenHtml}${speakSection}</div>`;
+    }
+
+    // =========================================================================
+    // QUIZ RENDERER
+    // =========================================================================
+    function ensureQuizSession(unitId) {
+      if (!quizSession || quizSession.unitId !== unitId) {
+        quizSession = { unitId, index: 0, answers: [], selected: null, finished: false };
+      }
+    }
+
+    function renderQuiz(unit) {
+      ensureQuizSession(unit.id);
+      const qList = unit.quiz;
+      const saved = state.quizScores[unit.id];
+
+      if (quizSession.finished) {
+        const correct = quizSession.answers.filter((a, i) => a === qList[i].answer).length;
+        const pct = Math.round((correct / qList.length) * 100);
+        const passed = pct >= 70;
+        return `
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center max-w-xl mx-auto fade-in">
+            <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl mb-4 ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${passed ? '🏆' : '💪'}</div>
+            <h2 class="text-2xl font-extrabold text-slate-900">${passed ? 'Great Job!' : 'Keep Practicing!'}</h2>
+            <p class="text-sm text-slate-600 ar mt-1">${passed ? 'ممتاز! لقد اجتزت اختبار هذه الوحدة بنجاح.' : 'حاول مرة أخرى لتحقيق 70% فأعلى.'}</p>
+            <div class="grid grid-cols-3 gap-3 my-6">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-2xl font-extrabold text-slate-900">${pct}%</div><div class="text-[11px] text-slate-500">Score</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-2xl font-extrabold text-emerald-700">${correct}/${qList.length}</div><div class="text-[11px] text-slate-500">Correct</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-2xl font-extrabold text-red-700">${saved ? saved.best : pct}%</div><div class="text-[11px] text-slate-500">Best Saved</div></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" id="retakeQuizBtn" class="px-5 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm hover:bg-red-800">Retake Quiz · إعادة</button>
+              <button type="button" id="backHomeFromQuizBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold text-sm hover:bg-slate-200">All Units · كل الوحدات</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = qList[quizSession.index];
+      const answered = quizSession.selected !== null;
+      const isCorrect = answered && quizSession.selected === item.answer;
+      const pctBar = Math.round(((quizSession.index + (answered ? 1 : 0)) / qList.length) * 100);
+
+      return `
+        <div class="max-w-2xl mx-auto space-y-4 fade-in">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Question ${quizSession.index + 1} of ${qList.length}</div>
+              ${saved ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Best: ${saved.best}%</span>` : ''}
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5"><div class="h-full bg-red-700 rounded-full transition-all duration-300" style="width: ${pctBar}%"></div></div>
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="text-lg font-bold text-slate-900 ltr leading-snug">${item.q}</h3>
+              ${item.speak ? speakBtnHtml(item.speak, 'Hear') : ''}
+            </div>
+            <p class="text-sm text-slate-500 ar mb-5">${item.qAr}</p>
+            <div class="space-y-2.5 ltr">
+              ${item.options.map((opt, idx) => {
+                let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 hover:border-slate-300';
+                if (answered) {
+                  if (idx === item.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500';
+                  else if (idx === quizSession.selected) cls = 'bg-red-50 border-red-500 text-red-900';
+                  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+                return `
+                  <button type="button" data-quiz-opt="${idx}" ${answered ? 'disabled' : ''} class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-semibold text-left transition-all ${cls}">
+                    <span class="flex items-center gap-3"><span class="w-6 h-6 rounded-md bg-white border border-current/20 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></span>
+                    ${answered && idx === item.answer ? '<span class="text-emerald-700 font-bold">✓</span>' : ''}
+                    ${answered && idx === quizSession.selected && idx !== item.answer ? '<span class="text-red-700 font-bold">✗</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="mt-5 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}">
+                <div class="font-bold text-sm mb-1">${isCorrect ? '✓ Correct! · إجابة صحيحة' : '✗ Not quite · إجابة غير صحيحة'}</div>
+                <p class="text-sm ar">${item.expAr}</p>
+              </div>
+              <div class="mt-4 flex justify-end">
+                <button type="button" id="nextQuizBtn" class="px-5 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm hover:bg-red-800">${quizSession.index + 1 < qList.length ? 'Next Question →' : 'See My Score →'}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN VIEWS
+    // =========================================================================
+    function renderHome() {
+      const passedUnits = UNITS.filter(u => getUnitProgress(u).quizPassed).length;
+      const totalLessonsAll = UNITS.reduce((s, u) => s + getUnitProgress(u).totalLessons, 0);
+      const doneLessonsAll = UNITS.reduce((s, u) => s + getUnitProgress(u).doneCount, 0);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <section class="bg-gradient-to-br from-red-700 to-red-800 rounded-2xl p-6 sm:p-8 text-white shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+                  Ventures 1 · Access A · By Hamza Alsharafy (حمزة الشرفي)
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Learn, Listen, Speak & Quiz</h1>
+                <p class="text-red-100 text-sm sm:text-base mt-1.5 ar">نطق صوتي كامل، تدريب استماع وتحدث بالمايك، بطاقات مراجعة، مؤثرات صوتية، واختبار مستقل لكل وحدة مع حفظ الدرجات.</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4 min-w-[205px] shrink-0">
+                <div class="text-xs text-red-100 font-medium">Your Saved Progress</div>
+                <div class="text-2xl font-extrabold mt-0.5">${passedUnits} / ${UNITS.length} <span class="text-sm font-medium text-red-100">Quizzes Passed</span></div>
+                <div class="text-xs text-red-100 mt-1">${doneLessonsAll} of ${totalLessonsAll} lessons completed</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid sm:grid-cols-2 gap-4">
+            ${UNITS.map(u => {
+              const p = getUnitProgress(u);
+              const t = unitTheme(u.color);
+              return `
+                <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-lift flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wide ${t.badge}">${u.badge}</span>
+                      <span class="text-xs font-medium text-slate-500">${u.pages}</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">${u.title}</h2>
+                    <div class="text-sm font-semibold ${t.text} ar mt-0.5">${u.titleAr}</div>
+                    <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${u.summary}</p>
+                    <p class="text-xs text-slate-500 ar mt-1">${u.summaryAr}</p>
+                  </div>
+                  <div class="mt-5 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <span class="font-semibold text-slate-700">${p.doneCount}/${p.totalLessons} lessons ${p.listen ? `· 🎧 ${p.listen.best}%` : ''}</span>
+                      <span class="font-bold ${p.quizPassed ? 'text-emerald-700' : 'text-slate-600'}">${p.quiz ? `Quiz: ${p.quiz.best}%` : 'Quiz: Not taken'}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4"><div class="h-full ${t.bar} rounded-full transition-all duration-300" style="width: ${p.percent}%"></div></div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" data-open-unit="${u.id}" data-open-tab="${u.lessons[0].id}" class="py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Open</button>
+                      <button type="button" data-open-unit="${u.id}" data-open-tab="listening" class="py-2 px-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold hover:bg-slate-200">🎧 Listen</button>
+                      <button type="button" data-open-unit="${u.id}" data-open-tab="quiz" class="py-2 px-2 rounded-xl border ${t.border} ${t.bg} ${t.text} text-xs font-semibold hover:opacity-90">Quiz</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderUnitView() {
+      const unit = UNITS.find(u => u.id === activeUnitId);
+      if (!unit) return renderHome();
+      const t = unitTheme(unit.color);
+      const activeLesson = unit.lessons.find(l => l.id === activeTabId) || unit.lessons[0];
+
+      let contentHtml = '';
+      if (activeLesson.isQuiz) {
+        contentHtml = renderQuiz(unit);
+      } else if (activeLesson.isSpecial === 'flashcards') {
+        contentHtml = renderFlashcards(unit);
+      } else if (activeLesson.isSpecial === 'listening') {
+        contentHtml = renderListeningAndMic(unit);
+      } else {
+        const key = `${unit.id}:${activeLesson.id}`;
+        const renderMap = {
+          'welcome:alphabet': renderWelcomeAlphabet,
+          'welcome:numbers': renderWelcomeNumbers,
+          'welcome:days_months': renderWelcomeDaysMonths,
+          'unit1:vocab': renderUnit1Vocab,
+          'unit1:possessive': renderUnit1Possessive,
+          'unit1:be_verb': renderUnit1BeVerb,
+          'unit1:reading_id': renderUnit1ReadingID,
+          'unit1:writing_forms': renderUnit1WritingForms,
+          'unit2:vocab': renderUnit2Vocab,
+          'unit2:prepositions': renderUnit2Prepositions,
+          'unit2:singular_plural': renderUnit2SingularPlural,
+          'unit2:reading_dict': renderUnit2ReadingDict,
+          'unit2:inventory_demo': renderUnit2InventoryDemo,
+          'review12:layla_story': renderReviewStory,
+          'review12:unscramble': renderReviewUnscramble,
+        };
+        contentHtml = renderMap[key] ? renderMap[key]() : '<div class="p-6 bg-white rounded-xl">Lesson</div>';
+      }
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" id="backToHomeBtn" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">← Units</button>
+              <div>
+                <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${t.badge}">${unit.badge}</span><span class="text-xs text-slate-500">${unit.pages}</span></div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${unit.title}</h1>
+                <div class="text-xs font-semibold ${t.text} ar">${unit.titleAr}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 tab-fade">
+            ${unit.lessons.map(l => {
+              const isAct = l.id === activeLesson.id;
+              const isDone = !l.isQuiz && !l.isSpecial && isLessonDone(unit.id, l.id);
+              return `
+                <button type="button" data-nav-tab="${l.id}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                  isAct ? 'bg-red-700 text-white border-red-700 shadow-sm'
+                    : l.isQuiz ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+                    : l.isSpecial === 'listening' ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }">
+                  ${isDone ? `<span class="${isAct ? 'text-white' : 'text-emerald-600'}">✓</span>` : ''}
+                  ${l.isQuiz ? '<span>📝</span>' : ''}
+                  ${l.isSpecial === 'flashcards' ? '<span>🗂️</span>' : ''}
+                  ${l.isSpecial === 'listening' ? '<span>🎧</span>' : ''}
+                  <span>${l.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div>${contentHtml}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (!root) return;
+      root.innerHTML = currentView === 'home' ? renderHome() : renderUnitView();
+      updateHeaderProgress();
+      bindEvents();
+    }
+
+    // =========================================================================
+    // EVENT BINDING
+    // =========================================================================
+    function bindEvents() {
+      document.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakText(btn.getAttribute('data-speak'), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-mic-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startMicPractice(btn.getAttribute('data-mic-target'), btn.getAttribute('data-mic-key'), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-open-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          activeUnitId = btn.getAttribute('data-open-unit');
+          activeTabId = btn.getAttribute('data-open-tab');
+          currentView = 'unit';
+          if (activeTabId === 'quiz') {
+            quizSession = { unitId: activeUnitId, index: 0, answers: [], selected: null, finished: false };
+          }
+          if (activeTabId === 'listening') {
+            listenSession = { unitId: activeUnitId, index: 0, selected: null, answers: [], finished: false };
+          }
+          render();
+          if (activeTabId === 'quiz' && state.autoPlayQuiz) {
+            const u = UNITS.find(x => x.id === activeUnitId);
+            if (u && u.quiz[0] && u.quiz[0].speak) speakText(u.quiz[0].speak);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-nav-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          activeTabId = btn.getAttribute('data-nav-tab');
+          if (activeTabId === 'quiz') {
+            quizSession = { unitId: activeUnitId, index: 0, answers: [], selected: null, finished: false };
+          }
+          if (activeTabId === 'listening') {
+            listenSession = { unitId: activeUnitId, index: 0, selected: null, answers: [], finished: false };
+          }
+          render();
+          if (activeTabId === 'quiz' && state.autoPlayQuiz) {
+            const u = UNITS.find(x => x.id === activeUnitId);
+            if (u && u.quiz[0] && u.quiz[0].speak) speakText(u.quiz[0].speak);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const backBtn = document.getElementById('backToHomeBtn');
+      if (backBtn) backBtn.addEventListener('click', () => { stopAllSpeech(); currentView = 'home'; render(); });
+
+      const backHomeQuiz = document.getElementById('backHomeFromQuizBtn');
+      if (backHomeQuiz) backHomeQuiz.addEventListener('click', () => { stopAllSpeech(); currentView = 'home'; render(); });
+
+      document.querySelectorAll('[data-toggle-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [uId, lId] = btn.getAttribute('data-toggle-done').split(':');
+          toggleLessonDone(uId, lId);
+        });
+      });
+
+      document.querySelectorAll('.inline-check').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const ans = sel.getAttribute('data-check-answer');
+          const val = sel.value;
+          const wrap = sel.closest('div');
+          const fb = wrap && wrap.parentElement ? wrap.parentElement.querySelector('.check-feedback') : null;
+          sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-red-500', 'bg-red-50', 'text-red-800');
+          if (!val) { if (fb) fb.textContent = ''; return; }
+          if (val === ans) {
+            sfxCorrect();
+            sel.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+            if (fb) { fb.textContent = '✓ Correct'; fb.className = 'check-feedback text-xs font-bold text-emerald-700'; }
+          } else {
+            sfxWrong();
+            sel.classList.add('border-red-500', 'bg-red-50', 'text-red-800');
+            if (fb) { fb.textContent = '✗ Try again'; fb.className = 'check-feedback text-xs font-bold text-red-700'; }
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-reveal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-reveal'));
+          if (target) {
+            target.classList.toggle('hidden');
+            target.classList.toggle('flex');
+            btn.textContent = target.classList.contains('hidden') ? 'Show Answer · إظهار الحل' : 'Hide Answer · إخفاء';
+          }
+        });
+      });
+
+      // Flashcards
+      const fcFlip = document.getElementById('flashcardFlip');
+      if (fcFlip) fcFlip.addEventListener('click', () => { fcState.flipped = !fcState.flipped; fcFlip.classList.toggle('flipped'); sfxClick(); });
+
+      const fcPrev = document.getElementById('fcPrevBtn');
+      if (fcPrev) fcPrev.addEventListener('click', () => {
+        const u = UNITS.find(x => x.id === activeUnitId);
+        if (!u) return;
+        fcState.index = (fcState.index - 1 + u.flashcards.length) % u.flashcards.length;
+        fcState.flipped = false;
+        render();
+      });
+
+      const fcNext = document.getElementById('fcNextBtn');
+      if (fcNext) fcNext.addEventListener('click', () => {
+        const u = UNITS.find(x => x.id === activeUnitId);
+        if (!u) return;
+        fcState.index = (fcState.index + 1) % u.flashcards.length;
+        fcState.flipped = false;
+        render();
+      });
+
+      const fcKnown = document.getElementById('fcKnownBtn');
+      if (fcKnown) fcKnown.addEventListener('click', () => {
+        const k = `${activeUnitId}:${fcState.index}`;
+        state.knownCards[k] = !state.knownCards[k];
+        saveState();
+        if (state.knownCards[k]) sfxCorrect(); else sfxClick();
+        render();
+      });
+
+      // Listening quiz
+      document.querySelectorAll('[data-listen-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!listenSession || listenSession.selected !== null) return;
+          const idx = parseInt(btn.getAttribute('data-listen-opt'), 10);
+          const u = UNITS.find(x => x.id === listenSession.unitId);
+          listenSession.selected = idx;
+          listenSession.answers[listenSession.index] = idx;
+          if (u && idx === u.listening[listenSession.index].answer) sfxCorrect();
+          else sfxWrong();
+          render();
+        });
+      });
+
+      const nextListen = document.getElementById('nextListenBtn');
+      if (nextListen) nextListen.addEventListener('click', () => {
+        const u = UNITS.find(x => x.id === listenSession.unitId);
+        if (!u) return;
+        if (listenSession.index + 1 < u.listening.length) {
+          listenSession.index += 1;
+          listenSession.selected = null;
+        } else {
+          const correct = listenSession.answers.filter((a, i) => a === u.listening[i].answer).length;
+          const pct = Math.round((correct / u.listening.length) * 100);
+          const prev = state.listeningScores[u.id];
+          state.listeningScores[u.id] = { best: prev ? Math.max(prev.best, pct) : pct, last: pct, correct, total: u.listening.length };
+          saveState();
+          if (pct >= 70) sfxFanfare();
+          listenSession.finished = true;
+        }
+        render();
+      });
+
+      const retakeListen = document.getElementById('retakeListenBtn');
+      if (retakeListen) retakeListen.addEventListener('click', () => {
+        listenSession = { unitId: activeUnitId, index: 0, selected: null, answers: [], finished: false };
+        render();
+      });
+
+      // Unit Quiz
+      document.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!quizSession || quizSession.selected !== null) return;
+          const idx = parseInt(btn.getAttribute('data-quiz-opt'), 10);
+          const u = UNITS.find(x => x.id === quizSession.unitId);
+          quizSession.selected = idx;
+          quizSession.answers[quizSession.index] = idx;
+          if (u && idx === u.quiz[quizSession.index].answer) sfxCorrect();
+          else sfxWrong();
+          render();
+        });
+      });
+
+      const nextQuizBtn = document.getElementById('nextQuizBtn');
+      if (nextQuizBtn) nextQuizBtn.addEventListener('click', () => {
+        const unit = UNITS.find(u => u.id === quizSession.unitId);
+        if (!unit) return;
+        if (quizSession.index + 1 < unit.quiz.length) {
+          quizSession.index += 1;
+          quizSession.selected = null;
+          render();
+          if (state.autoPlayQuiz && unit.quiz[quizSession.index].speak) {
+            speakText(unit.quiz[quizSession.index].speak);
+          }
+        } else {
+          const correct = quizSession.answers.filter((a, i) => a === unit.quiz[i].answer).length;
+          const pct = Math.round((correct / unit.quiz.length) * 100);
+          const prev = state.quizScores[unit.id];
+          state.quizScores[unit.id] = { best: prev ? Math.max(prev.best, pct) : pct, last: pct, correct, total: unit.quiz.length, attempts: prev ? prev.attempts + 1 : 1 };
+          saveState();
+          if (pct >= 70) sfxFanfare();
+          quizSession.finished = true;
+          render();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const retakeBtn = document.getElementById('retakeQuizBtn');
+      if (retakeBtn) retakeBtn.addEventListener('click', () => {
+        quizSession = { unitId: activeUnitId, index: 0, answers: [], selected: null, finished: false };
+        render();
+      });
+    }
+
+    // Header & Modal Listeners
+    document.getElementById('homeBtn').addEventListener('click', () => { stopAllSpeech(); currentView = 'home'; render(); });
+    document.getElementById('stopAudioBtn').addEventListener('click', stopAllSpeech);
+
+    document.getElementById('speedToggleBtn').addEventListener('click', () => {
+      state.speechRate = state.speechRate < 0.8 ? 0.92 : (state.speechRate < 1.05 ? 1.15 : 0.65);
+      saveState();
+      updateHeaderProgress();
+      showToast(`Speech speed: ${state.speechRate}x`);
+    });
+
+    const audioModal = document.getElementById('audioModal');
+    document.getElementById('openAudioSettingsBtn').addEventListener('click', () => {
+      populateVoiceOptions();
+      document.getElementById('speedSlider').value = state.speechRate;
+      document.getElementById('speedValueLabel').textContent = `${state.speechRate.toFixed(2)}x`;
+      document.getElementById('sfxToggle').checked = state.sfxEnabled;
+      document.getElementById('autoPlayToggle').checked = state.autoPlayQuiz;
+      audioModal.classList.remove('hidden');
+      audioModal.classList.add('flex');
+    });
+    document.getElementById('closeAudioModalBtn').addEventListener('click', () => {
+      audioModal.classList.add('hidden');
+      audioModal.classList.remove('flex');
+    });
+    audioModal.addEventListener('click', (e) => { if (e.target === audioModal) { audioModal.classList.add('hidden'); audioModal.classList.remove('flex'); } });
+
+    document.getElementById('voiceSelect').addEventListener('change', (e) => {
+      state.voiceURI = e.target.value;
+      saveState();
+    });
+    document.getElementById('speedSlider').addEventListener('input', (e) => {
+      state.speechRate = parseFloat(e.target.value);
+      document.getElementById('speedValueLabel').textContent = `${state.speechRate.toFixed(2)}x`;
+      saveState();
+      updateHeaderProgress();
+    });
+    document.getElementById('sfxToggle').addEventListener('change', (e) => {
+      state.sfxEnabled = e.target.checked;
+      saveState();
+    });
+    document.getElementById('autoPlayToggle').addEventListener('change', (e) => {
+      state.autoPlayQuiz = e.target.checked;
+      saveState();
+    });
+    document.getElementById('testAudioBtn').addEventListener('click', (e) => {
+      speakText('Hello! Welcome to Ventures Access A. Your audio is working great!', e.currentTarget);
+    });
+    document.getElementById('testChimeBtn').addEventListener('click', sfxCorrect);
+
+    document.getElementById('exportProgressBtn').addEventListener('click', () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ventures_access_a_progress.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Progress exported.');
+      } catch (e) {
+        showToast('Export blocked in this preview.');
+      }
+    });
+
+    document.getElementById('importProgressInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          saveState();
+          render();
+          showToast('Progress imported ✓');
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetBtn').addEventListener('click', () => { resetModal.classList.remove('hidden'); resetModal.classList.add('flex'); });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      quizSession = null;
+      listenSession = null;
+      speakPracticeResult = {};
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      currentView = 'home';
+      render();
+      showToast('All progress cleared.');
+    });
+    resetModal.addEventListener('click', (e) => { if (e.target === resetModal) { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); } });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoiceOptions;
+    }
+
+
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!state.darkMode);
+      const ic = document.getElementById('themeIcon');
+      if (ic) ic.textContent = state.darkMode ? '☀️' : '🌙';
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+      sfxClick();
+    });
+
+    // Register Service Worker only on http/https (GitHub Pages)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    applyTheme();
+    render();
+  </script>
+</body>
+</html>
